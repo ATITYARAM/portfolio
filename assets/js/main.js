@@ -1,11 +1,31 @@
-(() => {
+(async () => {
   "use strict";
 
   const data = window.PORTFOLIO_DATA || {};
   const profile = data.profile || {};
   const content = data.content || {};
   const skills = Array.isArray(data.skills) ? data.skills : [];
-  const projects = Array.isArray(data.projects) ? data.projects : [];
+  const projectManifest = Array.isArray(data.projectManifest) ? data.projectManifest : [];
+  const projectRegistry = data.projectRecords || (data.projectRecords = Object.create(null));
+  const loadProjectRecords = async () => {
+    const entries = projectManifest.filter(entry =>
+      entry && /^[a-z0-9-]+$/.test(entry.slug || "") &&
+      /^[a-z0-9-]+\\.js$/.test(entry.file || "")
+    );
+    await Promise.all(entries.map(entry => new Promise((resolve,reject) => {
+      if (projectRegistry[entry.slug]) { resolve(); return; }
+      const script = document.createElement("script");
+      script.src = "data/projects/" + entry.file;
+      script.async = true;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("Unable to load project file: " + entry.file));
+      document.head.append(script);
+    })));
+    return entries.map(entry => projectRegistry[entry.slug]).filter(Boolean);
+  };
+  let projects = [];
+  try { projects = await loadProjectRecords(); }
+  catch (error) { console.error(error); }
   const openSource = Array.isArray(data.openSource) ? data.openSource : [];
   const experience = Array.isArray(data.experience) ? data.experience : [];
   const socials = Array.isArray(data.socials) ? data.socials : [];
@@ -119,10 +139,14 @@
     const fragment = document.createDocumentFragment();
     projects.forEach((project, index) => {
       const title = project.title || (content.fallbacks && content.fallbacks.projectTitle) || "";
-      const card = createElement("article", "project-card");
+      const card = createElement("a", "project-card");
+      card.href = "project.html?project=" + encodeURIComponent(project.slug);
+      card.setAttribute("aria-label", title + " — " + ((content.projectPage && content.projectPage.cardAction) || "View project details"));
       card.dataset.category = project.category || "Other";
+      card.dataset.projectSlug = project.slug || "";
       card.append(createElement("div", "project-number", String(index + 1).padStart(2, "0")));
 
+      const overview = project.overview || {};
       const preview = createElement("div", "project-preview preview-" + (project.theme || "one"));
       preview.append(createElement("span", "", project.preview || (content.fallbacks && content.fallbacks.projectPreview) || ""));
       card.append(preview);
@@ -131,14 +155,14 @@
       info.append(
         createElement("p", "eyebrow", project.label || project.category || (content.fallbacks && content.fallbacks.projectLabel) || ""),
         createElement("h3", "", title),
-        createElement("p", "", project.description || "")
+        createElement("p", "", overview.description || "")
       );
 
       const tags = createElement("div", "tag-list");
-      (project.technologies || []).forEach(item => tags.append(createElement("span", "", item)));
+      (overview.technologies || []).forEach(item => tags.append(createElement("span", "", item)));
       info.append(tags);
 
-      const progressValue = Number(project.progress);
+      const progressValue = Number(overview.progress);
       if (Number.isFinite(progressValue)) {
         const progress = Math.max(0, Math.min(100, progressValue));
         const progressBlock = createElement("div", "project-progress");
@@ -160,17 +184,11 @@
         info.append(progressBlock);
       }
 
-      card.append(info, createElement("span", "project-status", (project.status || "").toUpperCase()));
-      if (project.url) {
-        const link = createElement("a", "project-arrow", "↗");
-        link.href = project.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.setAttribute("aria-label", (content.accessibility && content.accessibility.openProject || "") + " " + title);
-        card.append(link);
-      } else {
-        card.append(createElement("span", "project-arrow project-arrow-muted", "—"));
-      }
+      card.append(
+        info,
+        createElement("span", "project-status", (overview.status || "").toUpperCase()),
+        createElement("span", "project-arrow", (content.projectPage && content.projectPage.cardAction) || "VIEW DETAILS ↗")
+      );
       fragment.append(card);
     });
     projectList.replaceChildren(fragment);
