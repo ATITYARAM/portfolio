@@ -1,6 +1,6 @@
 # ATITYA — Static Engineering Portfolio
 
-A responsive portfolio built with **HTML, CSS and Vanilla JavaScript**. It is designed to work by opening `index.html` directly in a browser — no React, Astro, Vue, Angular, Node.js, Python, backend, npm packages, build tools or local server.
+A responsive personal portfolio built with **HTML, CSS and Vanilla JavaScript**. Open `index.html` directly in a browser — no React, Astro, Vue, Angular, Node.js, Python, backend, npm packages, build tools or local server.
 
 ## Structure
 
@@ -19,23 +19,23 @@ portfolio/
     └── socials.csv
 ```
 
-## Open
+## Open locally
 
-Double-click `index.html` and open in Chrome or Firefox. Navigation, responsive menu, section highlighting, project filters and footer year are implemented in vanilla JavaScript.
+Double-click `index.html` and open it in Chrome or Firefox. Navigation, responsive mobile menu, active-section indication, project category filters, known project links and footer year are implemented with vanilla JavaScript.
 
-## Data files and file:// compatibility
+## CSV and file:// compatibility
 
-The CSV files are separate, editable reference data. The website content is kept in static HTML/JavaScript so direct `file://` operation does not depend on browser fetch permissions. **Do not use fetch() to load the CSV files locally.** When editing portfolio content, update the corresponding page content and its CSV reference together.
+The CSV files are separate, editable reference data. The page renders from static HTML and embedded JavaScript data. It deliberately does **not** use `fetch()` to read local CSV files because browsers restrict that under the `file://` protocol. When content changes, update the matching CSV and embedded/page content together.
 
-## Content accuracy
+## Project status and links
 
-Project statuses distinguish development, prototype, research, exploration, planning, concepts and academic work. Links are only included where a known destination is available; some generic GitHub profile links are used where a specific project repository URL has not been confirmed. Personal email and street address are not published because no verified public values were provided.
+The project index includes software, AI, robotics, design, research and coursework entries. Status labels distinguish development, prototype, research, exploration, planning, concepts, academic work and UI prototypes. A project link is shown only where a known destination is available. No street address, phone number or unverified email is published.
 
 ## Customize
 
-- Content and page structure: `index.html`
+- Page structure and copy: `index.html`
 - Visual design: `assets/css/style.css`
-- Interactions: `assets/js/main.js`
+- Interactions and embedded project index: `assets/js/main.js`
 - Separate editable reference data: `data/*.csv`
 
-The stylesheet imports optional Google Fonts; system fallbacks preserve layout when offline.
+Optional Google Fonts are imported by the stylesheet, with system-font fallbacks. The layout and interactions work without that external font connection.
