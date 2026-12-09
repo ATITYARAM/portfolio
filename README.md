@@ -6,53 +6,109 @@ A curated portfolio built with **HTML, CSS and Vanilla JavaScript**. Open `index
 
 ```text
 portfolio/
-├── index.html                 # Structural template and empty content slots
+├── index.html
+├── project.html
 ├── README.md
 ├── assets/
-│   ├── css/style.css          # Visual design and responsive layout
-│   └── js/main.js             # Data rendering and interactions
+│   ├── css/style.css
+│   └── js/
+│       ├── main.js
+│       └── project-detail.js
 └── data/
-    ├── content.js             # Page title, navigation, headings, labels and UI copy
-    ├── profile.js             # Personal profile and introduction
-    ├── skills.js              # Technologies and working areas
-    ├── projects.js             # Featured projects, status and progress
-    ├── opensource.js           # Selected open-source activity and PR links
-    ├── experience.js           # Education and experience timeline
-    └── socials.js              # Verified public links
+    ├── content.js
+    ├── profile.js
+    ├── skills.js
+    ├── opensource.js
+    ├── experience.js
+    ├── socials.js
+    └── projects/
+        ├── manifest.js
+        ├── j-bot-rover.js
+        ├── foveated-lidar.js
+        ├── smart-wristband.js
+        ├── student-marketplace.js
+        ├── coastal-erosion.js
+        ├── sonic-studio.js
+        ├── micro-maas.js
+        ├── j-scanner.js
+        ├── land-record-ocr.js
+        ├── green-lab-attendance.js
+        └── esp32-ultrasonic-car.js
 ```
+
+## Project data architecture
+
+Each project owns its overview and full detail information in one file under `data/projects/`.
+
+- `overview` provides the homepage card description, technology tags, progress, status and optional repository URL.
+- `details` contains the introduction and ordered detail sections used by the dedicated project page.
+- `manifest.js` lists project slugs and filenames in the order they should appear on the homepage.
+
+The homepage loads the manifest and then loads each registered project file. Selecting a card opens `project.html?project=<slug>`; the detail page uses the same manifest to load only the selected project's file.
+
+### Add a new project
+
+1. Create a new file in `data/projects/`, for example `my-project.js`.
+2. Register its record using its slug:
+
+```js
+window.PORTFOLIO_DATA = window.PORTFOLIO_DATA || {};
+window.PORTFOLIO_DATA.projectRecords = window.PORTFOLIO_DATA.projectRecords || Object.create(null);
+window.PORTFOLIO_DATA.projectRecords["my-project"] = {
+  slug: "my-project",
+  title: "My Project",
+  category: "Software",
+  label: "PROJECT CATEGORY",
+  preview: "MY / PROJECT",
+  theme: "one",
+  overview: {
+    description: "A short card overview.",
+    technologies: ["JavaScript", "HTML", "CSS"],
+    progress: 10,
+    status: "In development",
+    repositoryUrl: ""
+  },
+  details: {
+    introduction: "A longer introduction for the detail page.",
+    sections: [
+      {
+        title: "Purpose",
+        paragraphs: ["Explain the purpose of the project."],
+        items: ["Add a specific objective."]
+      }
+    ]
+  }
+};
+```
+
+3. Add one entry to `data/projects/manifest.js`:
+
+```js
+{ slug: "my-project", file: "my-project.js" }
+```
+
+4. Refresh `index.html`. The project card and its detail page are generated automatically.
+
+No changes to `index.html`, `main.js` or `project-detail.js` are required when adding an ordinary project.
 
 ## Content architecture
 
-`index.html` is the page template: it defines the semantic sections, layout containers and placeholders. It should not hold editable portfolio copy or duplicate fallback text.
+- `index.html` — homepage structure and placeholders only.
+- `project.html` — shared project detail structure and placeholders only.
+- `data/content.js` — page title, navigation, headings, labels and UI copy.
+- `data/profile.js` — personal profile and introduction.
+- `data/skills.js` — technologies and working areas.
+- `data/opensource.js` — selected open-source activity and PR links.
+- `data/experience.js` — education and experience timeline.
+- `data/socials.js` — verified public links.
+- `assets/css/style.css` — visual design and responsive layout.
+- `assets/js/main.js` — homepage rendering and interactions.
+- `assets/js/project-detail.js` — selected project detail renderer.
 
-All editable text and portfolio data live in separate JavaScript files under `data/`. In particular:
+Data files use `window.PORTFOLIO_DATA` and ordinary script elements. There are no CSV files, `fetch()` calls, module imports or directory-scanning APIs. This preserves direct `file://` use.
 
-- `data/content.js` controls the browser title and description, navigation, section headings, labels, button text, accessibility labels, About facts and footer copy.
-- `data/profile.js` controls the personal profile and introduction.
-- `data/skills.js` controls the skills cards.
-- `data/projects.js` controls featured project cards, statuses and progress estimates.
-- `data/opensource.js` controls open-source cards and their source/PR links.
-- `data/experience.js` controls the education and experience timeline.
-- `data/socials.js` controls public profile links.
+## Accuracy and visual effects
 
-Each data file adds its values to `window.PORTFOLIO_DATA`. The HTML loads every data file before `assets/js/main.js`, which renders the placeholders after parsing. Ordinary relative script references preserve direct `file://` use; there are no CSV files, `fetch()` calls or module imports that require a server.
+Progress values are estimates based on documented milestones, not measured completion percentages. The background is a CSS starfield with violet accents and subtle movement; scroll reveals use vanilla JavaScript `IntersectionObserver` and respect reduced-motion preferences.
 
-## Project and contribution accuracy
-
-The portfolio deliberately shows a selected set of projects rather than a complete repository dump. Progress values are estimates based on documented implementation milestones, not measured completion percentages.
-
-The open-source section currently shows three items: TNEBooks (merged upstream PRs), Gurukulams Design System (a forked workspace, explicitly not presented as a merged upstream contribution), and CompUINS (merged upstream PRs). Links point to the relevant upstream pull requests or repositories. A merged PR evidences that specific contribution; it does not imply ownership of the entire upstream project.
-
-Private work is described without exposing private repository links or credentials. No unverified contact details are published.
-
-## Visual effects
-
-The background is generated entirely in CSS: a near-black starfield with subtle violet nebula glows and a slow star drift/twinkle. Scroll reveals use vanilla JavaScript `IntersectionObserver` to add restrained 3D perspective transitions as sections and cards enter view. No image assets or animation libraries are required. Browsers or users requesting reduced motion receive the non-animated layout.
-
-## Updating the portfolio
-
-1. Edit the relevant file under `data/`.
-2. Preserve the `window.PORTFOLIO_DATA` object and its existing data keys.
-3. Save and refresh `index.html`.
-
-Use `index.html` only when changing page structure or adding/removing a section. Use `assets/css/style.css` for visual changes and `assets/js/main.js` for rendering or interaction behavior.
+The open-source section distinguishes merged upstream contributions from the Gurukulams Design System fork. A merged PR evidences that specific contribution; it does not imply ownership of the entire upstream project.
