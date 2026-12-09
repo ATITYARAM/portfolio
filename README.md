@@ -1,6 +1,6 @@
 # Static Portfolio
 
-A responsive, wireframe-style personal portfolio built with **plain HTML, CSS and JavaScript**. No React, Astro, build tools, or package installation required.
+A responsive portfolio built with plain **HTML, CSS and JavaScript**. It works by opening `index.html` directly in a browser — no Python, Node.js, local server, framework, package installation, or build process.
 
 ## Structure
 
@@ -8,10 +8,8 @@ A responsive, wireframe-style personal portfolio built with **plain HTML, CSS an
 .
 ├── index.html
 ├── assets/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── main.js
+│   ├── css/style.css
+│   └── js/main.js
 └── data/
     ├── profile.csv
     ├── skills.csv
@@ -20,36 +18,21 @@ A responsive, wireframe-style personal portfolio built with **plain HTML, CSS an
     └── socials.csv
 ```
 
-## Run locally
+## Open the portfolio
 
-CSV files are loaded using the browser Fetch API, so open the project through a local web server rather than double-clicking `index.html`.
+Double-click `index.html`, or right-click it and choose your browser. Navigation, responsive menu, section links, and footer year work locally.
 
-For example, from the repository root:
+## Edit your content
 
-```bash
-python -m http.server 8000
-```
+The `data/` folder contains separate CSV reference files for profile, skills, projects, experience, and social links. These are kept separate for easy editing and data management.
 
-Then visit `http://localhost:8000`.
+**Important:** Browsers block JavaScript from reading local CSV files when an HTML file is opened with the `file://` protocol. To preserve the requirement that the page works by directly opening `index.html`, the page currently uses the static placeholder content in `index.html`; the CSV files are reference data and do not automatically populate the page. Update the corresponding text in `index.html` when changing portfolio content.
 
-## Edit your portfolio
+## Customize
 
-Update the CSV files inside `data/`:
+- Page content: `index.html`
+- Visual design: `assets/css/style.css`
+- Small interactions: `assets/js/main.js`
+- Structured reference data: `data/*.csv`
 
-- `profile.csv` — name, introduction, location, focus and email.
-- `skills.csv` — skill categories and tools. Separate items with `|`.
-- `projects.csv` — project title, category, description, technologies and URL. Separate technologies with `|`.
-- `experience.csv` — education, work, internships and milestones.
-- `socials.csv` — social profile labels and URLs.
-
-Keep the first row (CSV headers) unchanged. Quote any value containing a comma.
-
-The initial content is placeholder text; replace it with your own details, project links, and profile image. The hero image is intentionally a placeholder in this wireframe.
-
-## Customize the design
-
-- Layout and colors: `assets/css/style.css`
-- Interactions and CSV rendering: `assets/js/main.js`
-- Page structure: `index.html`
-
-The site is static and can be hosted using GitHub Pages.
+No external libraries are required. The stylesheet uses a Google Fonts import with system-font fallbacks; the layout and functionality still work without an internet connection.
