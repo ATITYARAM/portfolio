@@ -1,23 +1,13 @@
-/* Selected merged open-source contributions. PR links point to the upstream repositories. */
+/* Selected open-source activity: merged upstream PRs and a clearly labelled forked workspace. */
 window.PORTFOLIO_DATA = window.PORTFOLIO_DATA || {};
 window.PORTFOLIO_DATA.openSource = [
   {
-    project: "Foveated 2.5D LiDAR Mapping",
-    repository: "jipsy-danger / 2.5D",
-    area: "ROBOTICS · ALGORITHM ENGINEERING",
-    contribution: "Rewrote the 2.5D core pipeline: synthetic 128-ring LiDAR frames, foveated 3D-to-2.5D grids, 5/10/20/40 cm resolution bands, elevation and occupancy data, exact source-point mapping, validation, test runner and algorithm documentation. Prediction and semantic/confidence layers were deliberately left out of that contribution.",
-    result: "Merged core rewrite",
-    links: [
-      { label: "Merged PR #1", url: "https://github.com/jipsy-danger/2.5D/pull/1" },
-      { label: "Repository", url: "https://github.com/jipsy-danger/2.5D" }
-    ]
-  },
-  {
     project: "TNEBooks · Tamil Nadu learning content",
     repository: "tnebooks / 12th-maths · 10th-science",
-    area: "EDUCATION · DOCUMENTATION · MATH RENDERING",
-    contribution: "Contributed Tamil and English Class 12 Mathematics chapter content split into section-wise Markdown, improved Goldmark passthrough configuration for KaTeX math delimiters, added chapter summary metadata, and added curated Manarkeni video and PhET simulation references to science learning content.",
+    repositoryUrl: "https://github.com/tnebooks/12th-maths",
+    area: "EDUCATION · TAMIL CONTENT · MATH RENDERING",
     result: "Multiple merged PRs",
+    contribution: "Contributed section-wise Tamil and English Class 12 Mathematics chapter content, improved Goldmark passthrough handling for KaTeX math delimiters, added chapter summary metadata, and added Manarkeni video and PhET simulation references to 10th Science learning content.",
     links: [
       { label: "Maths PR #11", url: "https://github.com/tnebooks/12th-maths/pull/11" },
       { label: "Maths PR #42", url: "https://github.com/tnebooks/12th-maths/pull/42" },
@@ -25,25 +15,27 @@ window.PORTFOLIO_DATA.openSource = [
     ]
   },
   {
-    project: "CompUINS · Products catalogue",
-    repository: "ramprakashrmd / compuins",
-    area: "WEB ENGINEERING · PRODUCT CATALOGUE",
-    contribution: "Added the Products catalogue workflow, including product archive/file handling and thumbnail metadata, then corrected homepage routing so the Products destination resolves under the custom domain path.",
-    result: "Merged PRs #11 and #13",
+    project: "Gurukulams · Design System",
+    repository: "ATITYARAM / design-system · fork of gurukulams / design-system",
+    repositoryUrl: "https://github.com/ATITYARAM/design-system",
+    area: "EDUCATION · DESIGN SYSTEM · HUGO",
+    result: "Forked workspace",
+    contribution: "A fork of the Gurukulams educational design system, built around a Hugo documentation site and reusable visual and functional patterns. This is listed as a forked project/workspace, not as a merged upstream pull request.",
     links: [
-      { label: "Products PR #11", url: "https://github.com/ramprakashrmd/compuins/pull/11" },
-      { label: "Routing PR #13", url: "https://github.com/ramprakashrmd/compuins/pull/13" }
+      { label: "My fork", url: "https://github.com/ATITYARAM/design-system" },
+      { label: "Upstream project", url: "https://github.com/gurukulams/design-system" }
     ]
   },
   {
-    project: "CampusMaaS · Campus workflows",
-    repository: "RakhulJM / Micro_Maas",
-    area: "PRODUCT ENGINEERING · DOCUMENT CONVERSION",
-    contribution: "Contributed to campus access and map/UI workflows, alongside server-side Office-document-to-PDF conversion improvements. A later change selected the appropriate PDF export filter for presentations, spreadsheets and word-processing files.",
-    result: "Merged collaboration PRs",
+    project: "CompUINS · Products catalogue",
+    repository: "ramprakashrmd / compuins",
+    repositoryUrl: "https://github.com/ramprakashrmd/compuins",
+    area: "WEB ENGINEERING · PRODUCT CATALOGUE",
+    result: "Merged PRs #11 and #13",
+    contribution: "Added the Products catalogue workflow, including product archive/file handling and thumbnail metadata, then corrected homepage routing so the Products destination resolves under the custom domain path.",
     links: [
-      { label: "Document conversion PR #24", url: "https://github.com/RakhulJM/Micro_Maas/pull/24" },
-      { label: "Format-specific PDF export PR #26", url: "https://github.com/RakhulJM/Micro_Maas/pull/26" }
+      { label: "Products PR #11", url: "https://github.com/ramprakashrmd/compuins/pull/11" },
+      { label: "Routing PR #13", url: "https://github.com/ramprakashrmd/compuins/pull/13" }
     ]
   }
 ];
