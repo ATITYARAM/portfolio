@@ -694,3 +694,61 @@ a{color:inherit}
 .project-progress-track{height:5px;overflow:hidden;border-radius:999px;background:rgba(190,143,255,.13);box-shadow:inset 0 1px 3px rgba(0,0,0,.28)}
 .project-progress-fill{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7137a8,#c69aff);box-shadow:0 0 12px rgba(178,112,242,.42);transition:width .35s ease}
 @media(prefers-reduced-motion:reduce){.project-progress-fill{transition:none}}
+
+
+/* Open-source section: balanced three-card desktop layout */
+.opensource-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:16px;
+}
+.opensource-card{
+  min-height:100%;
+  padding:23px;
+}
+.opensource-topline{
+  flex-wrap:wrap;
+  margin-bottom:19px;
+}
+.opensource-area{
+  flex:1 1 150px;
+}
+.opensource-result{
+  white-space:normal;
+  text-align:center;
+}
+.opensource-card h3{
+  font-size:20px;
+  line-height:1.25;
+}
+.opensource-repo{
+  display:inline-block;
+  width:fit-content;
+  max-width:100%;
+  color:#b99bd7;
+  text-decoration:underline;
+  text-decoration-color:rgba(185,155,215,.34);
+  text-underline-offset:3px;
+  overflow-wrap:anywhere;
+}
+.opensource-repo:hover{
+  color:#ead7ff;
+  text-decoration-color:#d6aaff;
+}
+.opensource-description{
+  font-size:12px;
+  line-height:1.82;
+}
+.opensource-links a{
+  line-height:1.5;
+  white-space:normal;
+}
+@media(max-width:1050px){
+  .opensource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .opensource-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .opensource-card{min-height:0;padding:20px}
+}
