@@ -1,4 +1,7 @@
 category,items
-Frontend,"HTML | CSS | JavaScript"
-Backend,"Add your technologies"
-Tools,"Git | Figma | Terminal"
+Programming,"C | Java | Python | JavaScript | Rust (learning)"
+Web & Software,"HTML | CSS | JavaScript | Hugo | Markdown"
+Embedded & Robotics,"Raspberry Pi | GPIO | GPS | LoRa | Sensors | ESP32 | ROS 2"
+Systems,"Linux | Debian | Android | Windows | Computer Networks"
+Tools,"Git | GitHub | Figma | AIDE | Termux"
+Exploring,"Artificial Intelligence | Computer Vision | Cybersecurity | GIS | Encryption"
