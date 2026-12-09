@@ -45,6 +45,10 @@ The open-source section currently shows three items: TNEBooks (merged upstream P
 
 Private work is described without exposing private repository links or credentials. No unverified contact details are published.
 
+## Visual effects
+
+The background is generated entirely in CSS: a near-black starfield with subtle violet nebula glows and a slow star drift/twinkle. Scroll reveals use vanilla JavaScript `IntersectionObserver` to add restrained 3D perspective transitions as sections and cards enter view. No image assets or animation libraries are required. Browsers or users requesting reduced motion receive the non-animated layout.
+
 ## Updating the portfolio
 
 1. Edit the relevant file under `data/`.
