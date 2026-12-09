@@ -1078,3 +1078,31 @@ body::after{
 @media(prefers-reduced-motion:reduce){
   body::before,body::after{animation:none!important}
 }
+
+
+/* PURE BLACK BASE — keep only the UI cards and controls surfaced. */
+html,body{
+  background:#000!important;
+  background-color:#000!important;
+}
+body{
+  background-image:none!important;
+}
+body::before,body::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  animation:none!important;
+}
+.page-shell,main,main>section,
+.skills-section,.experience-section,.opensource-section{
+  background:#000!important;
+  background-color:#000!important;
+  background-image:none!important;
+}
+.hero::before,
+.skills-section::before,.experience-section::before,
+.opensource-section::after,.contact-section::before{
+  content:none!important;
+  display:none!important;
+}
