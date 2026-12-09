@@ -1,11 +1,10 @@
-/* Skills data.
-   Edit categories or items here; the Skills section updates on refresh. */
+/* Technical areas and tools. These describe project experience, not proficiency ratings. */
 window.PORTFOLIO_DATA = window.PORTFOLIO_DATA || {};
 window.PORTFOLIO_DATA.skills = [
-  { category: "Programming", items: ["C", "Java", "Python", "JavaScript", "Rust (learning)"] },
-  { category: "Web & software", items: ["HTML", "CSS", "JavaScript", "Hugo", "Markdown"] },
-  { category: "Embedded & robotics", items: ["Raspberry Pi", "GPIO", "GPS", "LoRa", "Sensors", "ESP32", "ROS 2"] },
-  { category: "Systems", items: ["Linux", "Debian", "Android", "Windows", "Computer Networks"] },
-  { category: "Tools", items: ["Git", "GitHub", "Figma", "AIDE", "Termux"] },
-  { category: "Exploring", items: ["Artificial Intelligence", "Computer Vision", "Cybersecurity", "GIS", "Encryption"] }
+  { category: "Programming", items: ["C", "Rust (learning)", "Java", "Python", "JavaScript"] },
+  { category: "Web & application engineering", items: ["HTML", "CSS", "JavaScript", "Astro", "React", "Hugo", "FastAPI"] },
+  { category: "Robotics & embedded", items: ["Raspberry Pi 4/5", "ESP32 / ESP32-S3", "ROS 2 Jazzy", "RPLIDAR A2M12", "GPIO", "GPS", "LoRa", "HC-SR04"] },
+  { category: "AI & document processing", items: ["OCR pipelines", "Computer vision", "PyTorch (experimentation)", "Transformers", "Ollama", "ONNX Runtime"] },
+  { category: "Geospatial & remote sensing", items: ["Landsat Collection 2", "Sentinel-2", "STAC", "GeoTIFF", "GDAL", "CoastSat (research)"] },
+  { category: "Systems & infrastructure", items: ["Linux / Ubuntu", "WSL2", "Git & GitHub", "Supabase", "Cloudflare Workers", "Figma"] }
 ];
