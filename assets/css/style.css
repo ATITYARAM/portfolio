@@ -1015,3 +1015,25 @@ a.project-card:focus-visible{
   .detail-section h3{font-size:20px}
   .detail-section p,.detail-bullet-list{font-size:12px}
 }
+
+
+/* Moving star layers — stars drift across the sky, no foreground 3D object. */
+body::before{
+  inset:-3%;
+  animation:starfield-travel 48s ease-in-out infinite alternate;
+}
+body::after{
+  inset:-4%;
+  animation:
+    star-twinkle 5.8s ease-in-out infinite alternate,
+    star-layer-travel 38s linear infinite alternate;
+}
+@keyframes starfield-travel{
+  0%{transform:translate3d(1.4%,-.8%,0)}
+  50%{transform:translate3d(-.8%,1.2%,0)}
+  100%{transform:translate3d(-2.4%,2.1%,0)}
+}
+@keyframes star-layer-travel{
+  from{transform:translate3d(1.8%,-1.4%,0)}
+  to{transform:translate3d(-2.2%,1.8%,0)}
+}
