@@ -17,10 +17,10 @@ window.PORTFOLIO_DATA.experience = [
   },
   {
     period: "2026 · OPEN SOURCE",
-    title: "Open-source engineering contributions",
-    organization: "TNEBooks · CompUINS · 2.5D LiDAR · CampusMaaS",
+    title: "Open-source projects & contributions",
+    organization: "TNEBooks · Gurukulams Design System · CompUINS",
     location: "Community repositories",
-    description: "Merged pull requests covering a LiDAR mapping core rewrite, Tamil/English textbook content and math rendering, product catalogue functionality, campus mapping/UI work and document-conversion improvements."
+    description: "Merged pull requests for TNEBooks and CompUINS, alongside work maintained in the Gurukulams Design System fork."
   },
   {
     period: "ONGOING",
