@@ -27,7 +27,7 @@ window.PORTFOLIO_DATA.openSource = [
     ]
   },
   {
-    project: "CompUINS · Products catalogue",
+    project: "CompuIns · Products catalogue",
     repository: "ramprakashrmd / compuins",
     repositoryUrl: "https://github.com/ramprakashrmd/compuins",
     area: "WEB ENGINEERING · PRODUCT CATALOGUE",
