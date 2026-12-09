@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Standalone scrolling tyre-track background experiment.">
+  <title>Tyre Tracks — Scroll Background Experiment</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./tyre-tracks.js" defer></script>
+</head>
+<body>
+  <div class="tyre-backdrop" aria-hidden="true">
+    <svg id="tyre-track-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <defs>
+        <filter id="rubber-soft-edge" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.5"/>
+        </filter>
+      </defs>
+      <g id="tyre-tracks"></g>
+    </svg>
+  </div>
+
+  <main class="demo-page">
+    <header class="demo-hero">
+      <p class="eyebrow"><span></span> BACKGROUND EXPERIMENT / 01</p>
+      <h1>Leave a mark.</h1>
+      <p class="intro">A pair of rubber trails slowly draws across the black canvas as you move down the page. The tread blocks follow the curve of each tyre path.</p>
+      <div class="scroll-instruction">
+        <span class="scroll-line"></span>
+        <span>SCROLL TO DRAW THE TRACKS</span>
+        <span class="scroll-arrow" aria-hidden="true">↓</span>
+      </div>
+      <div class="hero-index"><span>TYRE STUDY</span><span>001 — 006</span></div>
+    </header>
+
+    <section class="demo-section">
+      <p class="section-index">01 / CONTACT</p>
+      <div>
+        <h2>Rubber meets road.</h2>
+        <p>The first contact patch appears softly, then gains definition as the scroll progresses.</p>
+      </div>
+      <span class="section-coordinate">11° 00' N / 76° 58' E</span>
+    </section>
+
+    <section class="demo-section">
+      <p class="section-index">02 / TRACTION</p>
+      <div>
+        <h2>Two tracks. One line.</h2>
+        <p>The paired paths stay together like the left and right tyres of a car, following one sweeping manoeuvre.</p>
+      </div>
+      <span class="section-coordinate">GRIP / LOAD / MOTION</span>
+    </section>
+
+    <section class="demo-section">
+      <p class="section-index">03 / TREAD</p>
+      <div>
+        <h2>Every groove matters.</h2>
+        <p>Small herringbone tread impressions reveal along the path instead of appearing all at once.</p>
+      </div>
+      <span class="section-coordinate">TREAD PATTERN / A</span>
+    </section>
+
+    <section class="demo-section">
+      <p class="section-index">04 / CORNER</p>
+      <div>
+        <h2>Take the long way around.</h2>
+        <p>The curve bends across the canvas while the page remains calm, dark and readable.</p>
+      </div>
+      <span class="section-coordinate">LATERAL FORCE / 0.8G</span>
+    </section>
+
+    <section class="demo-section">
+      <p class="section-index">05 / AFTERMARK</p>
+      <div>
+        <h2>The mark stays behind.</h2>
+        <p>Once a section of the track has been drawn, it remains visible as you continue down the page.</p>
+      </div>
+      <span class="section-coordinate">COMPOUND / ROAD SURFACE</span>
+    </section>
+
+    <footer class="demo-footer">
+      <span>SCROLL BACK UP TO RESET YOUR VIEW</span>
+      <span>TYRE TRACK BACKGROUND / EXPERIMENTAL</span>
+    </footer>
+  </main>
+</body>
+</html>
