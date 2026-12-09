@@ -1,136 +1,82 @@
-/* Project catalogue.
-   Add, edit or remove objects here. Changes appear after refreshing index.html.
-   Leave url as an empty string when a public project URL is not confirmed. */
+/* Curated featured projects only. Edit this file and refresh index.html.
+   Keep statuses precise; an idea or prototype is not presented as a finished product. */
 window.PORTFOLIO_DATA = window.PORTFOLIO_DATA || {};
 window.PORTFOLIO_DATA.projects = [
   {
-    title: "J — Personal AI Assistant", category: "Software", label: "SOFTWARE · SYSTEMS",
-    description: "Local-first, terminal-oriented personal assistant designed to begin locally and use internet capabilities when needed.",
-    technologies: ["Rust", "Linux", "Systems"], status: "Development", preview: "PERSONAL AI / SYSTEMS", theme: "one", url: ""
+    title: "J-BOT Rover",
+    category: "Robotics & Embedded",
+    label: "AUTONOMOUS ROBOTICS · HARDWARE",
+    description: "Raspberry Pi 5 autonomous rover built around a rocker-bogie suspension concept. The design includes a servo-actuated tilting LiDAR for environmental scanning, with ROS 2 SLAM over uneven terrain as the goal. Current repository work covers environment setup, ESP32-S3 bring-up and firmware foundations; full autonomous SLAM is still a development objective.",
+    technologies: ["Raspberry Pi 5", "ROS 2", "LiDAR", "ESP32-S3", "Rust"],
+    status: "In development",
+    preview: "J-BOT / ROVER SYSTEM",
+    theme: "one",
+    url: "https://github.com/ATITYARAM/J-Bot-RoVer"
   },
   {
-    title: "Coastal Erosion Monitoring", category: "Research & Data", label: "RESEARCH · GEO DATA",
-    description: "Research platform exploring historical satellite imagery and geospatial datasets for coastal change analysis along southern India.",
-    technologies: ["Landsat", "Sentinel-2", "GIS", "Remote sensing"], status: "Research", preview: "GEOSPATIAL / SATELLITE", theme: "two", url: "https://github.com/ATITYARAM/satellite-imagery"
+    title: "Coastal Erosion Monitoring",
+    category: "Research & Data",
+    label: "GEOSPATIAL · REMOTE SENSING",
+    description: "Research into satellite-based coastal change analysis across southern India. Work includes Landsat Collection 2 Level-2 and Sentinel-2 imagery exploration, STAC catalogues, GeoTIFF processing and GDAL-based preparation for repeatable shoreline studies across a 2015–2025 study window. This is a research pipeline, not a validated erosion-prediction product.",
+    technologies: ["Landsat", "Sentinel-2", "STAC", "GeoTIFF", "GDAL"],
+    status: "Research",
+    preview: "COASTAL / EARTH DATA",
+    theme: "two",
+    url: ""
   },
   {
-    title: "Foveated LiDAR Mapping", category: "Robotics & Embedded", label: "ROBOTICS · VISUALIZATION",
-    description: "Explorations in 2.5D and 3D LiDAR mapping, GPU visualization and real-time sensor data workflows.",
-    technologies: ["LiDAR", "ROS 2", "GPU"], status: "Prototype", preview: "ROBOTICS / MAPPING", theme: "three", url: "https://github.com/ATITYARAM/3d-model-gpu"
+    title: "Micro_Maas",
+    category: "Software",
+    label: "CAMPUS PLATFORM · PRODUCT ENGINEERING",
+    description: "A campus Mobility-as-a-Service and student-services platform concept. The work brings together printing and food pre-orders, vendor workflows and a walking-focused campus map with gate-aware pedestrian routing and a constrained map view. It is being developed as a practical campus platform, not presented as a completed public service.",
+    technologies: ["Astro", "JavaScript", "Maps", "Pedestrian routing", "Product design"],
+    status: "Development",
+    preview: "CAMPUS / MOBILITY",
+    theme: "four",
+    url: ""
   },
   {
-    title: "Micro_Maas", category: "Software", label: "SOFTWARE · PRODUCT",
-    description: "Campus-focused marketplace concept connecting students with printing, food pre-orders and campus navigation.",
-    technologies: ["Astro", "Maps", "Product design"], status: "Development", preview: "PLATFORM / CAMPUS", theme: "four", url: "https://github.com/ATITYARAM/Micro_Maas"
+    title: "Foveated 2.5D LiDAR Mapping",
+    category: "Robotics & Embedded",
+    label: "OPEN-SOURCE · MAPPING ALGORITHM",
+    description: "Contributed a substantial rewrite of a 2.5D LiDAR pipeline: 128-ring synthetic LiDAR generation, foveated 3D-to-2.5D grid conversion, multi-resolution cell bands, elevation and occupancy layers, raw-point source mapping, validation and tests. Prediction, semantic and confidence layers were explicitly left for future work.",
+    technologies: ["LiDAR", "Python", "2.5D grids", "Algorithm design", "Validation"],
+    status: "Core contribution merged",
+    preview: "FOVEATED / 2.5D GRID",
+    theme: "three",
+    url: "https://github.com/jipsy-danger/2.5D"
   },
   {
-    title: "Sonic Studio", category: "Software", label: "SOFTWARE · AUDIO",
-    description: "Desktop audio workflow exploring video import and separation into original, vocal and backing tracks.",
-    technologies: ["JavaScript", "Vite", "Audio AI"], status: "Development", preview: "AUDIO / DESKTOP", theme: "five", url: "https://github.com/jipsy-danger/sonic-studio"
+    title: "Green Lab Attendance",
+    category: "Software",
+    label: "SYSTEMS · ATTENDANCE AUTOMATION",
+    description: "Attendance and time-tracking system with browser registration, entry/exit records and a server-side two-hour session limit. My fork work includes a secondary Supabase schema and a separate Cloudflare Worker path. Automatic expiry is designed to be enforced by backend scheduling and API checks, not by a student’s device timer.",
+    technologies: ["JavaScript", "Supabase", "Cloudflare Workers", "PostgreSQL"],
+    status: "Fork improvements",
+    preview: "ATTENDANCE / TIME SYSTEM",
+    theme: "six",
+    url: "https://github.com/ATITYARAM/green-lab-attendance"
   },
   {
-    title: "AI-Based Smart Blind Stick", category: "AI & Vision", label: "AI · EMBEDDED",
-    description: "Assistive-device prototype combining Raspberry Pi, camera, ultrasonic sensing and GPS. Camera and GPS tests were carried out; ultrasonic troubleshooting remained incomplete in the last recorded update.",
-    technologies: ["Raspberry Pi 4", "Computer Vision", "GPS", "HC-SR04"], status: "Prototype", preview: "ASSISTIVE TECHNOLOGY", theme: "six", url: ""
+    title: "Sonic Studio",
+    category: "Software",
+    label: "DESKTOP SOFTWARE · AUDIO",
+    description: "Desktop audio workflow for importing video and working with three aligned tracks: original audio, vocal-only audio and background/theme audio. Work has focused on the track interface, interaction model and speaker-separation pipeline; it remains under development.",
+    technologies: ["JavaScript", "Vite", "Audio processing", "Speaker separation"],
+    status: "Development",
+    preview: "SONIC / THREE TRACKS",
+    theme: "five",
+    url: "https://github.com/jipsy-danger/sonic-studio"
   },
   {
-    title: "J — Android System Scanner", category: "Software", label: "ANDROID · SYSTEMS",
-    description: "Android device-information scanner exploration for a Samsung Tab SM-T815 / SM-T815Y running LineageOS 18 and Android 11.",
-    technologies: ["Java", "Android", "AIDE"], status: "Project", preview: "ANDROID / UTILITIES", theme: "seven", url: ""
-  },
-  {
-    title: "EasyUP", category: "Design & Product", label: "DESIGN · MOBILE",
-    description: "Mental wellness mobile-app UI/UX prototype covering welcome, onboarding, mood check-in, calm preparation and progress.",
-    technologies: ["Figma", "UI/UX", "Prototype"], status: "UI prototype", preview: "UI / WELLNESS", theme: "eight", url: ""
-  },
-  {
-    title: "Remote Task Manager", category: "Software", label: "ANDROID · REMOTE CONTROL",
-    description: "Custom Android application concept to monitor and manage processes on an ASUS TUF F15 from a Samsung tablet.",
-    technologies: ["Android", "Java"], status: "Project", preview: "REMOTE SYSTEMS", theme: "four", url: ""
-  },
-  {
-    title: "Encrypted USB Vault", category: "Software", label: "SECURITY · STORAGE",
-    description: "Portable encrypted-storage concept for secure file organization and encryption.",
-    technologies: ["Encryption", "Storage"], status: "Concept", preview: "SECURITY / STORAGE", theme: "three", url: ""
-  },
-  {
-    title: "Intelligent Land Record OCR", category: "AI & Vision", label: "AI · DOCUMENTS",
-    description: "Land-record digitization and validation system exploring extraction and structuring of document information.",
-    technologies: ["OCR", "Rust", "PDF"], status: "Development", preview: "DOCUMENT INTELLIGENCE", theme: "two", url: "https://github.com/ATITYARAM"
-  },
-  {
-    title: "Scholarship Finder", category: "Software", label: "SOFTWARE · EDUCATION",
-    description: "Web project designed to help students discover scholarship opportunities.",
-    technologies: ["Web", "React"], status: "Project", preview: "EDUCATION / WEB", theme: "five", url: "https://scholaro-15ez.vercel.app/"
-  },
-  {
-    title: "Green Lab Attendance", category: "Software", label: "SOFTWARE · AUTOMATION",
-    description: "Automated attendance-management workflow with a time-window rule and managed data backend.",
-    technologies: ["Supabase", "Web"], status: "Development", preview: "ATTENDANCE / AUTOMATION", theme: "six", url: "https://github.com/ATITYARAM"
-  },
-  {
-    title: "Tamil Nadu Mathematics to Hugo", category: "Software", label: "SOFTWARE · PUBLISHING",
-    description: "Convert Tamil Nadu State Board 12th Mathematics PDF content into Hugo-compatible Markdown.",
-    technologies: ["Hugo", "Goldmark", "KaTeX", "Git"], status: "Project", preview: "PUBLISHING / CONTENT", theme: "seven", url: ""
-  },
-  {
-    title: "CCTV Surveillance Dashboard", category: "Design & Product", label: "DESIGN · DASHBOARD",
-    description: "Surveillance-monitoring dashboard interface and wireframe exploration.",
-    technologies: ["UI/UX", "Dashboard"], status: "Exploration", preview: "MONITORING / DASHBOARD", theme: "eight", url: ""
-  },
-  {
-    title: "Robotics & Autonomous Systems", category: "Robotics & Embedded", label: "ROBOTICS · AUTONOMY",
-    description: "Robotics and embedded-systems experiments including autonomous navigation and sensor integration.",
-    technologies: ["Raspberry Pi", "ROS 2", "Sensors"], status: "Exploration", preview: "ROBOTICS / AUTONOMY", theme: "one", url: ""
-  },
-  {
-    title: "J-BOT Rover", category: "Robotics & Embedded", label: "ROBOTICS · EMBEDDED",
-    description: "Personal rover project direction emphasizing Rust application logic and C microcontroller libraries.",
-    technologies: ["Rust", "C", "Robotics"], status: "Planning", preview: "ROVER / EMBEDDED", theme: "four", url: ""
-  },
-  {
-    title: "WristBand Navigation", category: "Robotics & Embedded", label: "EMBEDDED · WEARABLE",
-    description: "GPS and LoRa-based navigation wristband concept with a mobile dashboard.",
-    technologies: ["GPS", "LoRa", "Blynk"], status: "Concept", preview: "WEARABLE / NAVIGATION", theme: "six", url: ""
-  },
-  {
-    title: "Luminous Entry", category: "Robotics & Embedded", label: "EMBEDDED · ARDUINO",
-    description: "Arduino-based entry-system project.",
-    technologies: ["Arduino", "Embedded C"], status: "Project", preview: "EMBEDDED / ENTRY", theme: "seven", url: ""
-  },
-  {
-    title: "Spider Robot", category: "Robotics & Embedded", label: "ROBOTICS · WALKING",
-    description: "Spider-like walking-robot concept developed as a robotics project idea.",
-    technologies: ["Robotics", "Embedded systems"], status: "Concept", preview: "ROBOTICS / WALKING", theme: "three", url: ""
-  },
-  {
-    title: "Patent Research System", category: "Software", label: "SOFTWARE · RESEARCH",
-    description: "Tooling concept to search patent sources and organize relevant patent records for review.",
-    technologies: ["Web research", "AI", "Ollama"], status: "Planning", preview: "RESEARCH / IP", theme: "two", url: ""
-  },
-  {
-    title: "Student Project Marketplace", category: "Software", label: "SOFTWARE · MARKETPLACE",
-    description: "Multi-vendor marketplace concept for project components and student fabrication services.",
-    technologies: ["Marketplace", "Payments", "Product design"], status: "Planning", preview: "STUDENT / MARKETPLACE", theme: "five", url: ""
-  },
-  {
-    title: "Computer Networks Coursework", category: "Research & Data", label: "ACADEMIC · NETWORKING",
-    description: "Academic work covering TCP/IP, routing, ARP, SDN and computer-network protocols.",
-    technologies: ["TCP/IP", "Routing", "SDN"], status: "Academic", preview: "NETWORKS / COURSEWORK", theme: "eight", url: ""
-  },
-  {
-    title: "Satellite Imagery Research", category: "Research & Data", label: "RESEARCH · EARTH OBSERVATION",
-    description: "Exploration of Landsat and Sentinel satellite imagery acquisition and preparation for regional geospatial analysis.",
-    technologies: ["Landsat", "Sentinel-2", "STAC", "GeoTIFF"], status: "Research", preview: "SATELLITE / DATA", theme: "two", url: "https://github.com/ATITYARAM/satellite-imagery"
-  },
-  {
-    title: "ESP32 Ultrasonic Monitoring Car", category: "Robotics & Embedded", label: "EMBEDDED · SENSOR SYSTEMS",
-    description: "Four-wheel-drive car prototype with five ultrasonic sensors arranged for front and rear distance monitoring, with live readings planned through Blynk.",
-    technologies: ["ESP32", "HC-SR04", "Blynk"], status: "Prototype", preview: "SENSORS / MOBILITY", theme: "six", url: ""
-  },
-  {
-    title: "Smart To-Do Planner", category: "Software", label: "SOFTWARE · PRODUCTIVITY",
-    description: "Offline-first Rust planner concept using task cards, reminders, message capture and searchable history.",
-    technologies: ["Rust", "Offline-first", "Desktop UI"], status: "Planning", preview: "TASKS / OFFLINE", theme: "five", url: ""
+    title: "Intelligent Land Record Digitization & Validation",
+    category: "AI & Vision",
+    label: "DOCUMENT INTELLIGENCE · SIH26018",
+    description: "Academic challenge project focused on extracting and structuring information from land-record documents for validation. Work discussed in the project history includes PDF/OCR extraction stages and a Rust-oriented PDF-to-JSON pipeline. The repository is private, so no public code link is shown.",
+    technologies: ["OCR", "PDF processing", "Rust", "JSON validation"],
+    status: "Development · private",
+    preview: "LAND RECORD / OCR",
+    theme: "seven",
+    url: ""
   }
 ];
