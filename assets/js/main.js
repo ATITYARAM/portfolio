@@ -44,7 +44,10 @@
     ["Spider Robot","Robotics & Embedded","ROBOTICS · WALKING","Spider-like walking-robot concept developed as a robotics project idea.",["Robotics","Embedded systems"],"Concept","ROBOTICS / WALKING","three",""],
     ["Patent Research System","Software","SOFTWARE · RESEARCH","Tooling concept to search patent sources and organize relevant patent records for review.",["Web research","AI","Ollama"],"Planning","RESEARCH / IP","two",""],
     ["Student Project Marketplace","Software","SOFTWARE · MARKETPLACE","Multi-vendor marketplace concept for project components and student fabrication services.",["Marketplace","Payments","Product design"],"Planning","STUDENT / MARKETPLACE","five",""],
-    ["Computer Networks Coursework","Research & Data","ACADEMIC · NETWORKING","Academic work covering TCP/IP, routing, ARP, SDN and computer-network protocols.",["TCP/IP","Routing","SDN"],"Academic","NETWORKS / COURSEWORK","eight",""]
+    ["Computer Networks Coursework","Research & Data","ACADEMIC · NETWORKING","Academic work covering TCP/IP, routing, ARP, SDN and computer-network protocols.",["TCP/IP","Routing","SDN"],"Academic","NETWORKS / COURSEWORK","eight",""],
+    ["Satellite Imagery Research","Research & Data","RESEARCH · EARTH OBSERVATION","Exploration of Landsat and Sentinel satellite imagery acquisition and preparation for regional geospatial analysis.",["Landsat","Sentinel-2","STAC","GeoTIFF"],"Research","SATELLITE / DATA","two",""],
+    ["ESP32 Ultrasonic Monitoring Car","Robotics & Embedded","EMBEDDED · SENSOR SYSTEMS","Four-wheel-drive car prototype with five ultrasonic sensors arranged for front and rear distance monitoring, with live readings planned through Blynk.",["ESP32","HC-SR04","Blynk"],"Prototype","SENSORS / MOBILITY","six",""],
+    ["Smart To-Do Planner","Software","SOFTWARE · PRODUCTIVITY","Offline-first Rust planner concept using task cards, reminders, message capture and searchable history.",["Rust","Offline-first","Desktop UI"],"Planning","TASKS / OFFLINE","five",""]
   ];
 
   const list = document.querySelector("#projects-list");
