@@ -85,7 +85,7 @@
         path.style.strokeDashoffset=String(track.length-revealed);
       });
       track.treadMarks.forEach(mark=>{
-        const fade=clamp((revealed-mark.distance+35)/35,0,1);
+        const fade=clamp((revealed-mark.distance)/35,0,1);
         mark.node.style.opacity=String(reducedMotion?1:fade*.9);
       });
     });
