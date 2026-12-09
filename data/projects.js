@@ -30,7 +30,7 @@ window.PORTFOLIO_DATA.projects = [
     label: "CAMPUS PLATFORM · PRODUCT ENGINEERING",
     description: "A campus Mobility-as-a-Service and student-services platform concept. The work brings together printing and food pre-orders, vendor workflows and a walking-focused campus map with gate-aware pedestrian routing and a constrained map view. It is being developed as a practical campus platform, not presented as a completed public service.",
     technologies: ["Astro", "JavaScript", "Maps", "Pedestrian routing", "Product design"],
-    status: "Development",
+    status: "Development · private",
     preview: "CAMPUS / MOBILITY",
     theme: "four",
     url: ""
@@ -63,10 +63,10 @@ window.PORTFOLIO_DATA.projects = [
     label: "DESKTOP SOFTWARE · AUDIO",
     description: "Desktop audio workflow for importing video and working with three aligned tracks: original audio, vocal-only audio and background/theme audio. Work has focused on the track interface, interaction model and speaker-separation pipeline; it remains under development.",
     technologies: ["JavaScript", "Vite", "Audio processing", "Speaker separation"],
-    status: "Development",
+    status: "Development · private",
     preview: "SONIC / THREE TRACKS",
     theme: "five",
-    url: "https://github.com/jipsy-danger/sonic-studio"
+    url: ""
   },
   {
     title: "Intelligent Land Record Digitization & Validation",
