@@ -46,7 +46,7 @@
     return;
   }
   const entry = manifest.find(item => item && item.slug === slug);
-  if (!entry || !/^[a-z0-9-]+\\.js$/.test(entry.file || "")) {
+  if (!entry || entry.file !== slug + ".js") {
     showError(pageCopy.notFound || "This project is not registered in the project manifest.");
     return;
   }
