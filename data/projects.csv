@@ -22,3 +22,6 @@ EasyUP,"Design & Product","Mental wellness mobile-app UI/UX prototype covering w
 "Patent Research System",Software,"Tooling concept to search patent sources and organize relevant patent records for review.","Web research | AI | Ollama",,"Research / IP",Planning
 "Student Project Marketplace",Software,"Multi-vendor marketplace concept for project components and student fabrication services.","Marketplace | Payments | Product design",,"Student / Marketplace",Planning
 "Computer Networks Coursework",Research & Data,"Academic work covering TCP/IP, routing, ARP, SDN and computer-network protocols.","TCP/IP | Routing | SDN",,"Networks / Coursework",Academic
+"Satellite Imagery Research",Research & Data,"Exploration of Landsat and Sentinel satellite imagery acquisition and preparation for regional geospatial analysis.","Landsat | Sentinel-2 | STAC | GeoTIFF",,"Satellite / Data",Research
+"ESP32 Ultrasonic Monitoring Car",Robotics & Embedded,"Four-wheel-drive car prototype with five ultrasonic sensors arranged for front and rear distance monitoring, with live readings planned through Blynk.","ESP32 | HC-SR04 | Blynk",,"Sensors / Mobility",Prototype
+"Smart To-Do Planner",Software,"Offline-first Rust planner concept using task cards, reminders, message capture and searchable history.","Rust | Offline-first | Desktop UI",,"Tasks / Offline",Planning
