@@ -10,7 +10,7 @@
   const loadProjectRecords = async () => {
     const entries = projectManifest.filter(entry =>
       entry && /^[a-z0-9-]+$/.test(entry.slug || "") &&
-      /^[a-z0-9-]+$/.test(entry.slug || "") && entry.file === entry.slug + ".js"
+      entry.file === entry.slug + ".js"
     );
     await Promise.all(entries.map(entry => new Promise((resolve,reject) => {
       if (projectRegistry[entry.slug]) { resolve(); return; }
