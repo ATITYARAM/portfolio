@@ -80,6 +80,27 @@
       const tags = createElement("div", "tag-list");
       (project.technologies || []).forEach(item => tags.append(createElement("span", "", item)));
       info.append(tags);
+      const progressValue = Number(project.progress);
+      if (Number.isFinite(progressValue)) {
+        const progress = Math.max(0, Math.min(100, progressValue));
+        const progressBlock = createElement("div", "project-progress");
+        const progressMeta = createElement("div", "project-progress-meta");
+        progressMeta.append(
+          createElement("span", "", "DEVELOPMENT PROGRESS"),
+          createElement("strong", "", progress + "%")
+        );
+        const progressTrack = createElement("div", "project-progress-track");
+        progressTrack.setAttribute("role", "progressbar");
+        progressTrack.setAttribute("aria-valuemin", "0");
+        progressTrack.setAttribute("aria-valuemax", "100");
+        progressTrack.setAttribute("aria-valuenow", String(progress));
+        progressTrack.setAttribute("aria-label", (project.title || "Project") + " development progress");
+        const progressFill = createElement("span", "project-progress-fill");
+        progressFill.style.width = progress + "%";
+        progressTrack.append(progressFill);
+        progressBlock.append(progressMeta, progressTrack);
+        info.append(progressBlock);
+      }
       card.append(info, createElement("span", "project-status", (project.status || "PROJECT").toUpperCase()));
 
       if (project.url) {
