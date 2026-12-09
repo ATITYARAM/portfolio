@@ -1,12 +1,13 @@
-# Static Portfolio
+# ATITYA — Static Engineering Portfolio
 
-A responsive portfolio built with plain **HTML, CSS and JavaScript**. It works by opening `index.html` directly in a browser — no Python, Node.js, local server, framework, package installation, or build process.
+A responsive portfolio built with **HTML, CSS and Vanilla JavaScript**. It is designed to work by opening `index.html` directly in a browser — no React, Astro, Vue, Angular, Node.js, Python, backend, npm packages, build tools or local server.
 
 ## Structure
 
-```
-.
+```text
+portfolio/
 ├── index.html
+├── README.md
 ├── assets/
 │   ├── css/style.css
 │   └── js/main.js
@@ -18,21 +19,23 @@ A responsive portfolio built with plain **HTML, CSS and JavaScript**. It works b
     └── socials.csv
 ```
 
-## Open the portfolio
+## Open
 
-Double-click `index.html`, or right-click it and choose your browser. Navigation, responsive menu, section links, and footer year work locally.
+Double-click `index.html` and open in Chrome or Firefox. Navigation, responsive menu, section highlighting, project filters and footer year are implemented in vanilla JavaScript.
 
-## Edit your content
+## Data files and file:// compatibility
 
-The `data/` folder contains separate CSV reference files for profile, skills, projects, experience, and social links. These are kept separate for easy editing and data management.
+The CSV files are separate, editable reference data. The website content is kept in static HTML/JavaScript so direct `file://` operation does not depend on browser fetch permissions. **Do not use fetch() to load the CSV files locally.** When editing portfolio content, update the corresponding page content and its CSV reference together.
 
-**Important:** Browsers block JavaScript from reading local CSV files when an HTML file is opened with the `file://` protocol. To preserve the requirement that the page works by directly opening `index.html`, the page currently uses the static placeholder content in `index.html`; the CSV files are reference data and do not automatically populate the page. Update the corresponding text in `index.html` when changing portfolio content.
+## Content accuracy
+
+Project statuses distinguish development, prototype, research, exploration, planning, concepts and academic work. Links are only included where a known destination is available; some generic GitHub profile links are used where a specific project repository URL has not been confirmed. Personal email and street address are not published because no verified public values were provided.
 
 ## Customize
 
-- Page content: `index.html`
+- Content and page structure: `index.html`
 - Visual design: `assets/css/style.css`
-- Small interactions: `assets/js/main.js`
-- Structured reference data: `data/*.csv`
+- Interactions: `assets/js/main.js`
+- Separate editable reference data: `data/*.csv`
 
-No external libraries are required. The stylesheet uses a Google Fonts import with system-font fallbacks; the layout and functionality still work without an internet connection.
+The stylesheet imports optional Google Fonts; system fallbacks preserve layout when offline.
