@@ -5,10 +5,10 @@
   const profile = data.profile || {};
   const skills = Array.isArray(data.skills) ? data.skills : [];
   const projects = Array.isArray(data.projects) ? data.projects : [];
+  const openSource = Array.isArray(data.openSource) ? data.openSource : [];
   const experience = Array.isArray(data.experience) ? data.experience : [];
   const socials = Array.isArray(data.socials) ? data.socials : [];
 
-  // Apply profile text from data/profile.js.
   document.querySelectorAll("[data-profile]").forEach(node => {
     const key = node.dataset.profile;
     if (typeof profile[key] === "string") node.textContent = profile[key];
@@ -41,7 +41,7 @@
     });
   }
 
-  // Skills are generated from data/skills.js.
+  // Skills.
   const skillsGrid = document.querySelector("#skills-grid");
   if (skillsGrid) {
     const fragment = document.createDocumentFragment();
@@ -57,7 +57,7 @@
     skillsGrid.replaceChildren(fragment);
   }
 
-  // Project index is generated from data/projects.js.
+  // Featured projects.
   const projectList = document.querySelector("#projects-list");
   const projectCount = document.querySelector("#project-count");
   if (projectList) {
@@ -99,11 +99,10 @@
   if (projectCount) projectCount.textContent = String(projects.length).padStart(2, "0");
 
   // Project filters.
-  const filterButtons = document.querySelectorAll("[data-filter]");
-  filterButtons.forEach(button => {
+  document.querySelectorAll("[data-filter]").forEach(button => {
     button.addEventListener("click", () => {
       const filter = button.dataset.filter;
-      filterButtons.forEach(item => {
+      document.querySelectorAll("[data-filter]").forEach(item => {
         const active = item === button;
         item.classList.toggle("is-active", active);
         item.setAttribute("aria-pressed", String(active));
@@ -117,6 +116,34 @@
       if (projectCount) projectCount.textContent = String(visible).padStart(2, "0");
     });
   });
+
+  // Open-source contribution cards with direct upstream PR links.
+  const openSourceList = document.querySelector("#opensource-list");
+  if (openSourceList) {
+    const fragment = document.createDocumentFragment();
+    openSource.forEach(item => {
+      const card = createElement("article", "opensource-card");
+      const top = createElement("div", "opensource-topline");
+      top.append(createElement("span", "opensource-area", item.area || "OPEN SOURCE"));
+      top.append(createElement("span", "opensource-result", item.result || "CONTRIBUTION"));
+      card.append(top);
+      card.append(createElement("h3", "", item.project || ""));
+      card.append(createElement("p", "opensource-repo", item.repository || ""));
+      card.append(createElement("p", "opensource-description", item.contribution || ""));
+      const links = createElement("div", "opensource-links");
+      (item.links || []).forEach(entry => {
+        if (!entry.url || !entry.label) return;
+        const link = createElement("a", "", entry.label + " ↗");
+        link.href = entry.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        links.append(link);
+      });
+      card.append(links);
+      fragment.append(card);
+    });
+    openSourceList.replaceChildren(fragment);
+  }
 
   // Education and experience timeline.
   const timeline = document.querySelector("#experience-list");
@@ -135,7 +162,7 @@
     timeline.replaceChildren(fragment);
   }
 
-  // Social/contact links.
+  // Public links.
   const socialLinks = document.querySelector("#social-links");
   if (socialLinks) {
     const fragment = document.createDocumentFragment();
@@ -150,7 +177,7 @@
     socialLinks.replaceChildren(fragment);
   }
 
-  // Highlight the section currently in view.
+  // Highlight current navigation section.
   const navLinks = [...document.querySelectorAll(".site-nav a")];
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
