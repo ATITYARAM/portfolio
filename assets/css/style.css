@@ -1035,23 +1035,46 @@ a.project-card:focus-visible{
 }
 
 
-/* Moving star layers — stars drift across the sky, no foreground 3D object. */
+
+/* MOTORSPORT NIGHT — performance coupe, rubber traces and long-exposure lights. */
+html,body{background-color:#07090d}
+body{background:#07090d}
 body::before{
-  inset:-3%;
-  animation:starfield-travel 48s ease-in-out infinite alternate;
+  inset:-2%;
+  opacity:.9;
+  background-image:
+    radial-gradient(ellipse at 82% 70%,rgba(161,44,43,.16),transparent 36%),
+    radial-gradient(ellipse at 16% 26%,rgba(53,91,126,.13),transparent 34%),
+    linear-gradient(180deg,rgba(4,6,9,.3),rgba(4,6,9,.68)),
+    url("../images/garage-atmosphere.svg");
+  background-size:100% 100%,100% 100%,100% 100%,cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  animation:garage-atmosphere-drift 72s ease-in-out infinite alternate;
 }
 body::after{
-  inset:-4%;
-  animation:
-    star-twinkle 5.8s ease-in-out infinite alternate,
-    star-layer-travel 38s linear infinite alternate;
+  inset:-3%;
+  opacity:.34;
+  background-image:
+    repeating-radial-gradient(ellipse at 79% 72%,transparent 0 116px,rgba(175,190,205,.085) 117px 119px,transparent 120px 133px),
+    repeating-linear-gradient(112deg,transparent 0 96px,rgba(224,67,63,.075) 97px 99px,transparent 100px 188px),
+    linear-gradient(145deg,transparent 36%,rgba(111,178,225,.055) 49%,transparent 59%);
+  background-size:100% 100%,100% 100%,100% 100%;
+  mask-image:linear-gradient(to bottom,transparent 0%,black 24%,black 88%,transparent 100%);
+  animation:garage-track-drift 46s linear infinite alternate;
 }
-@keyframes starfield-travel{
-  0%{transform:translate3d(1.4%,-.8%,0)}
-  50%{transform:translate3d(-.8%,1.2%,0)}
-  100%{transform:translate3d(-2.4%,2.1%,0)}
+@keyframes garage-atmosphere-drift{
+  from{transform:translate3d(-.5%,.25%,0) scale(1.015)}
+  to{transform:translate3d(.5%,-.3%,0) scale(1.04)}
 }
-@keyframes star-layer-travel{
-  from{transform:translate3d(1.8%,-1.4%,0)}
-  to{transform:translate3d(-2.2%,1.8%,0)}
+@keyframes garage-track-drift{
+  from{transform:translate3d(1.2%,-.6%,0)}
+  to{transform:translate3d(-1.2%,.6%,0)}
+}
+@media(max-width:760px){
+  body::before{background-position:58% center;background-size:100% 100%,100% 100%,100% 100%,auto 78%}
+  body::after{opacity:.22}
+}
+@media(prefers-reduced-motion:reduce){
+  body::before,body::after{animation:none!important}
 }
