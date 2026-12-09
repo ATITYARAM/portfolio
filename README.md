@@ -1,6 +1,6 @@
 # ATITYA — Static Engineering Portfolio
 
-A responsive personal portfolio built with **HTML, CSS and Vanilla JavaScript**. Open `index.html` directly in a browser — no React, Astro, Vue, Angular, Node.js, Python, backend, npm packages, build tools or local server.
+A responsive portfolio built with **HTML, CSS and Vanilla JavaScript**. Open `index.html` directly in a browser — no React, Astro, Vue, Angular, Node.js, Python, backend, npm packages, build tools or local server.
 
 ## Structure
 
@@ -12,30 +12,34 @@ portfolio/
 │   ├── css/style.css
 │   └── js/main.js
 └── data/
-    ├── profile.csv
-    ├── skills.csv
-    ├── projects.csv
-    ├── experience.csv
-    └── socials.csv
+    ├── profile.js
+    ├── skills.js
+    ├── projects.js
+    ├── experience.js
+    └── socials.js
 ```
 
-## Open locally
+## Update your portfolio data
 
-Double-click `index.html` and open it in Chrome or Firefox. Navigation, responsive mobile menu, active-section indication, project category filters, known project links and footer year are implemented with vanilla JavaScript.
+Edit a JavaScript file inside `data/`, save it, and refresh `index.html`. The browser loads these ordinary local scripts in order, so this works with the `file://` protocol too.
 
-## CSV and file:// compatibility
+- `data/profile.js` — name, introduction, location and about text
+- `data/skills.js` — skill categories and technologies
+- `data/projects.js` — project title, category, description, technologies, status and link
+- `data/experience.js` — education, experience and timeline
+- `data/socials.js` — public contact and social links
 
-The CSV files are separate, editable reference data. The page renders from static HTML and embedded JavaScript data. It deliberately does **not** use `fetch()` to read local CSV files because browsers restrict that under the `file://` protocol. When content changes, update the matching CSV and embedded/page content together.
+Each file adds its data to `window.PORTFOLIO_DATA`. The HTML loads all data files before `assets/js/main.js`. No CSV, `fetch()`, backend, server or build step is used.
 
 ## Project status and links
 
-The project index includes software, AI, robotics, design, research and coursework entries. Status labels distinguish development, prototype, research, exploration, planning, concepts, academic work and UI prototypes. A project link is shown only where a known destination is available. No street address, phone number or unverified email is published.
+Statuses distinguish development, prototype, research, exploration, planning, concepts, academic work and UI prototypes. A project link is displayed only when a destination is known. No unverified email, phone number or street address is published.
 
 ## Customize
 
-- Page structure and copy: `index.html`
+- Page structure: `index.html`
 - Visual design: `assets/css/style.css`
-- Interactions and embedded project index: `assets/js/main.js`
-- Separate editable reference data: `data/*.csv`
+- Rendering and interactions: `assets/js/main.js`
+- Editable content: `data/*.js`
 
-Optional Google Fonts are imported by the stylesheet, with system-font fallbacks. The layout and interactions work without that external font connection.
+Optional Google Fonts are imported by the stylesheet, with system-font fallbacks.
