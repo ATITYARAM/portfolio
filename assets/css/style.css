@@ -761,3 +761,113 @@ a{color:inherit}
   line-height:.95;
   letter-spacing:-.06em;
 }
+
+
+/* =========================================================
+   BLACK SKY — subtle stars, violet nebulae and 3D scroll depth
+   CSS-only background; no image assets or external libraries.
+   ========================================================= */
+html,body{background-color:#030309}
+body{
+  background:#030309;
+}
+body::before{
+  opacity:.92;
+  background:
+    radial-gradient(1.2px 1.2px at 7% 13%,rgba(255,255,255,.9) 98%,transparent 100%),
+    radial-gradient(1px 1px at 18% 42%,rgba(217,190,255,.8) 98%,transparent 100%),
+    radial-gradient(1.3px 1.3px at 29% 19%,rgba(255,255,255,.75) 98%,transparent 100%),
+    radial-gradient(1px 1px at 43% 71%,rgba(219,194,255,.8) 98%,transparent 100%),
+    radial-gradient(1.2px 1.2px at 57% 28%,rgba(255,255,255,.85) 98%,transparent 100%),
+    radial-gradient(1px 1px at 69% 61%,rgba(222,199,255,.72) 98%,transparent 100%),
+    radial-gradient(1.2px 1.2px at 82% 17%,rgba(255,255,255,.88) 98%,transparent 100%),
+    radial-gradient(1px 1px at 93% 48%,rgba(215,184,255,.75) 98%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 12% 82%,rgba(255,255,255,.72) 98%,transparent 100%),
+    radial-gradient(1px 1px at 36% 91%,rgba(209,179,255,.7) 98%,transparent 100%),
+    radial-gradient(1.2px 1.2px at 74% 89%,rgba(255,255,255,.8) 98%,transparent 100%),
+    radial-gradient(1px 1px at 88% 76%,rgba(211,183,255,.7) 98%,transparent 100%),
+    radial-gradient(ellipse at 15% 10%,rgba(91,39,145,.2),transparent 39%),
+    radial-gradient(ellipse at 82% 34%,rgba(73,36,126,.16),transparent 37%),
+    radial-gradient(ellipse at 48% 78%,rgba(79,36,124,.13),transparent 44%),
+    linear-gradient(180deg,#030309 0%,#07040f 54%,#030309 100%);
+  background-size:100% 100%;
+  animation:starfield-drift 120s linear infinite;
+}
+body::after{
+  opacity:.38;
+  background-image:
+    radial-gradient(1px 1px at 14px 22px,rgba(255,255,255,.8) 98%,transparent 100%),
+    radial-gradient(1px 1px at 67px 84px,rgba(202,174,255,.75) 98%,transparent 100%),
+    radial-gradient(1px 1px at 119px 37px,rgba(255,255,255,.68) 98%,transparent 100%),
+    radial-gradient(1px 1px at 171px 112px,rgba(216,192,255,.7) 98%,transparent 100%);
+  background-size:210px 160px;
+  mask-image:linear-gradient(to bottom,black 0%,rgba(0,0,0,.9) 60%,transparent 100%);
+  animation:star-twinkle 7s ease-in-out infinite alternate;
+}
+@keyframes starfield-drift{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-1.2%,1.4%,0)}
+}
+@keyframes star-twinkle{
+  from{opacity:.2}
+  to{opacity:.52}
+}
+
+/* Scroll-triggered 3D reveal */
+html{scroll-behavior:smooth}
+main > section.scroll-reveal{
+  opacity:0;
+  transform:perspective(1500px) rotateX(4deg) translateY(38px) scale(.99);
+  transform-origin:50% 12%;
+  transition:opacity .8s ease,transform .95s cubic-bezier(.16,.72,.2,1);
+  backface-visibility:hidden;
+}
+main > section.scroll-reveal.is-visible{
+  opacity:1;
+  transform:perspective(1500px) rotateX(0deg) translateY(0) scale(1);
+}
+.skill-card.scroll-reveal,
+.project-card.scroll-reveal,
+.opensource-card.scroll-reveal,
+.timeline-item.scroll-reveal{
+  opacity:0;
+  transform:perspective(1100px) rotateX(8deg) translateY(28px) scale(.985);
+  transition:opacity .65s ease,transform .8s cubic-bezier(.16,.72,.2,1),border-color .3s ease,box-shadow .3s ease;
+  backface-visibility:hidden;
+}
+.skill-card.scroll-reveal.is-visible,
+.project-card.scroll-reveal.is-visible,
+.opensource-card.scroll-reveal.is-visible,
+.timeline-item.scroll-reveal.is-visible{
+  opacity:1;
+  transform:perspective(1100px) rotateX(0deg) translateY(0) scale(1);
+}
+.skill-card.scroll-reveal.is-visible:hover{
+  transform:perspective(800px) rotateX(4deg) rotateY(-3deg) translateY(-6px);
+}
+.project-card.scroll-reveal.is-visible:hover{
+  transform:perspective(1100px) rotateX(2deg) rotateY(-1.3deg) translateY(-5px);
+}
+.opensource-card.scroll-reveal.is-visible:hover{
+  transform:perspective(1000px) rotateX(2deg) rotateY(-1deg) translateY(-5px);
+}
+.timeline-item.scroll-reveal.is-visible:hover{
+  transform:perspective(900px) rotateX(2deg) translateY(-4px);
+}
+@media(prefers-reduced-motion:reduce){
+  body::before,body::after{animation:none!important}
+  main > section.scroll-reveal,
+  main > section.scroll-reveal.is-visible,
+  .skill-card.scroll-reveal,
+  .project-card.scroll-reveal,
+  .opensource-card.scroll-reveal,
+  .timeline-item.scroll-reveal,
+  .skill-card.scroll-reveal.is-visible,
+  .project-card.scroll-reveal.is-visible,
+  .opensource-card.scroll-reveal.is-visible,
+  .timeline-item.scroll-reveal.is-visible{
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+  }
+}
