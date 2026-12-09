@@ -1,47 +1,54 @@
 # ATITYA — Static Engineering Portfolio
 
-A curated engineering portfolio built with **HTML, CSS and Vanilla JavaScript**. Open `index.html` directly in a browser — no React, Astro, Vue, Angular, Node.js, Python, backend, npm packages, build tools or local server.
+A curated portfolio built with **HTML, CSS and Vanilla JavaScript**. Open `index.html` directly in a browser. It uses no application framework, backend, package manager, build step or local server.
 
 ## Structure
 
 ```text
 portfolio/
-├── index.html
+├── index.html                 # Structural template and empty content slots
 ├── README.md
 ├── assets/
-│   ├── css/style.css
-│   └── js/main.js
+│   ├── css/style.css          # Visual design and responsive layout
+│   └── js/main.js             # Data rendering and interactions
 └── data/
-    ├── profile.js
-    ├── skills.js
-    ├── projects.js
-    ├── opensource.js
-    ├── experience.js
-    └── socials.js
+    ├── content.js             # Page title, navigation, headings, labels and UI copy
+    ├── profile.js             # Personal profile and introduction
+    ├── skills.js              # Technologies and working areas
+    ├── projects.js             # Featured projects, status and progress
+    ├── opensource.js           # Selected open-source activity and PR links
+    ├── experience.js           # Education and experience timeline
+    └── socials.js              # Verified public links
 ```
 
-## Update portfolio content
+## Content architecture
 
-Edit a JavaScript file inside `data/`, save it, and refresh `index.html`. These files are loaded with ordinary local script references, so the site works directly under the `file://` protocol.
+`index.html` is the page template: it defines the semantic sections, layout containers and placeholders. It should not hold editable portfolio copy or duplicate fallback text.
 
-- `data/profile.js` — introduction and profile details
-- `data/skills.js` — technologies and working areas
-- `data/projects.js` — curated featured projects and their status
-- `data/opensource.js` — selected merged open-source contributions and upstream PR links
-- `data/experience.js` — education and experience timeline
-- `data/socials.js` — verified public links
+All editable text and portfolio data live in separate JavaScript files under `data/`. In particular:
 
-All data files define properties on `window.PORTFOLIO_DATA` and load before `assets/js/main.js`. No CSV files or `fetch()` calls are used.
+- `data/content.js` controls the browser title and description, navigation, section headings, labels, button text, accessibility labels, About facts and footer copy.
+- `data/profile.js` controls the personal profile and introduction.
+- `data/skills.js` controls the skills cards.
+- `data/projects.js` controls featured project cards, statuses and progress estimates.
+- `data/opensource.js` controls open-source cards and their source/PR links.
+- `data/experience.js` controls the education and experience timeline.
+- `data/socials.js` controls public profile links.
 
-## Project selection and accuracy
+Each data file adds its values to `window.PORTFOLIO_DATA`. The HTML loads every data file before `assets/js/main.js`, which renders the placeholders after parsing. Ordinary relative script references preserve direct `file://` use; there are no CSV files, `fetch()` calls or module imports that require a server.
 
-The page intentionally shows a small selection of substantial projects rather than a full activity dump. Projects are labelled as development, research, prototype, fork improvements or private work. The open-source section links to selected merged pull requests in their upstream repositories. A merged PR link is evidence of that specific contribution; it does not imply ownership of the entire upstream project.
+## Project and contribution accuracy
 
-Private work is described without exposing repository links or confidential details. No unverified phone number, email address or street address is published.
+The portfolio deliberately shows a selected set of projects rather than a complete repository dump. Progress values are estimates based on documented implementation milestones, not measured completion percentages.
 
-## Customize
+The open-source section currently shows three items: TNEBooks (merged upstream PRs), Gurukulams Design System (a forked workspace, explicitly not presented as a merged upstream contribution), and CompUINS (merged upstream PRs). Links point to the relevant upstream pull requests or repositories. A merged PR evidences that specific contribution; it does not imply ownership of the entire upstream project.
 
-- Structure: `index.html`
-- Visual design: `assets/css/style.css`
-- Rendering and interactions: `assets/js/main.js`
-- Editable content: `data/*.js`
+Private work is described without exposing private repository links or credentials. No unverified contact details are published.
+
+## Updating the portfolio
+
+1. Edit the relevant file under `data/`.
+2. Preserve the `window.PORTFOLIO_DATA` object and its existing data keys.
+3. Save and refresh `index.html`.
+
+Use `index.html` only when changing page structure or adding/removing a section. Use `assets/css/style.css` for visual changes and `assets/js/main.js` for rendering or interaction behavior.
