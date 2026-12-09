@@ -298,6 +298,35 @@
     document.querySelectorAll("main section[id]").forEach(section => observer.observe(section));
   }
 
+
+  // Scroll-triggered 3D depth. Keep content visible when motion is reduced
+  // or when IntersectionObserver is unavailable.
+  const reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const revealTargets = document.querySelectorAll(
+      "main > section:not(#home), .skill-card, .project-card, .opensource-card, .timeline-item"
+    );
+    if (revealTargets.length) {
+      document.documentElement.classList.add("has-scroll-reveal");
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      }, {
+        root: null,
+        rootMargin: "0px 0px -7% 0px",
+        threshold: 0.06
+      });
+      revealTargets.forEach(target => {
+        target.classList.add("scroll-reveal");
+        revealObserver.observe(target);
+      });
+    }
+  }
+
   const year = document.querySelector("#year");
   if (year) year.textContent = String(new Date().getFullYear());
 })();
