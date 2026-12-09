@@ -97,6 +97,24 @@ window.PORTFOLIO_DATA.content = {
     backToTop: "BACK TO TOP ↑",
     copyright: "©"
   },
+  projectPage: {
+    defaultTitle: "Project details | ATITYA — Engineer",
+    defaultDescription: "Detailed project notes and implementation overview.",
+    backLink: "← Back to all projects",
+    bottomBackLink: "← Back to all projects",
+    loading: "Loading project details…",
+    cardAction: "VIEW DETAILS ↗",
+    overviewEyebrow: "PROJECT OVERVIEW",
+    overviewHeading: "Overview",
+    technologyHeading: "Technologies",
+    repositoryLink: "Open repository ↗",
+    detailsEyebrow: "PROJECT NOTES",
+    detailsHeading: "Project details",
+    missingSlug: "No project was selected. Return to the portfolio and choose a project.",
+    notFound: "This project is not registered in the project manifest.",
+    notFoundTitle: "Project not found | ATITYA — Engineer",
+    loadError: "Unable to load this project's details. Check the project file and its manifest entry."
+  },
   projectProgressLabel: "DEVELOPMENT PROGRESS",
   fallbacks: {
     skillCategory: "Skills",
