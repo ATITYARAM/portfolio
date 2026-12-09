@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" id="page-description" content="">
+  <meta name="theme-color" content="#030309">
+  <title></title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="data/content.js" defer></script>
+  <script src="data/profile.js" defer></script>
+  <script src="data/projects/manifest.js" defer></script>
+  <script src="assets/js/project-detail.js" defer></script>
+</head>
+<body>
+<div class="page-shell project-detail-shell">
+  <header class="site-header detail-header">
+    <a class="brand" href="index.html#home" data-content-attr-aria-label="accessibility.homeLink">
+      <span class="brand-mark" data-profile="initials"></span><span data-profile="name"></span>
+    </a>
+    <a class="detail-back-link" href="index.html#projects" data-content="projectPage.backLink"></a>
+  </header>
+  <main id="project-detail" class="project-detail-main section-wrap" aria-live="polite">
+    <p class="project-detail-loading" data-content="projectPage.loading"></p>
+  </main>
+  <footer class="site-footer">
+    <a class="brand" href="index.html#home" data-content-attr-aria-label="accessibility.homeLink">
+      <span class="brand-mark" data-profile="initials"></span><span data-profile="name"></span>
+    </a>
+    <span data-content="footer.technologyLine"></span>
+    <span><span data-content="footer.copyright"></span> <span id="year"></span></span>
+    <a href="index.html#projects" data-content="projectPage.backLink"></a>
+  </footer>
+</div>
+</body>
+</html>
