@@ -149,7 +149,18 @@
       top.append(createElement("span", "opensource-result", item.result || "CONTRIBUTION"));
       card.append(top);
       card.append(createElement("h3", "", item.project || ""));
-      card.append(createElement("p", "opensource-repo", item.repository || ""));
+      const repositoryLine = createElement(
+        item.repositoryUrl ? "a" : "p",
+        "opensource-repo",
+        item.repository || ""
+      );
+      if (item.repositoryUrl) {
+        repositoryLine.href = item.repositoryUrl;
+        repositoryLine.target = "_blank";
+        repositoryLine.rel = "noopener noreferrer";
+        repositoryLine.setAttribute("aria-label", "Open source repository: " + (item.repository || item.project || "repository"));
+      }
+      card.append(repositoryLine);
       card.append(createElement("p", "opensource-description", item.contribution || ""));
       const links = createElement("div", "opensource-links");
       (item.links || []).forEach(entry => {
