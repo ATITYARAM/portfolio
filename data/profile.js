@@ -1,17 +1,16 @@
-/* Portfolio profile data.
-   Edit this file and refresh index.html to publish content changes. */
+/* Profile copy. Edit values here, then refresh index.html. */
 window.PORTFOLIO_DATA = window.PORTFOLIO_DATA || {};
 window.PORTFOLIO_DATA.profile = {
   name: "ATITYA",
   initials: "A.",
-  role: "THIRD-YEAR COMPUTER SCIENCE ENGINEERING STUDENT",
+  role: "THIRD-YEAR CSE · SOFTWARE, SYSTEMS & ROBOTICS",
   heroKicker: "HELLO, I'M ATITYA",
-  heroTitle: "Curious mind.",
-  heroAccent: "Practical builder.",
-  summary: "I explore the space between software and the physical world — from systems programming and AI to robotics, embedded devices and geospatial research.",
+  heroTitle: "Engineering across",
+  heroAccent: "software & reality.",
+  summary: "I build and investigate systems where software meets the physical world — from autonomous robotics and LiDAR pipelines to campus platforms, document intelligence and geospatial research.",
   location: "Tamil Nadu, India",
   institution: "KONGU ENGINEERING COLLEGE",
-  aboutLead: "I like understanding how things work, then building something useful from that understanding.",
-  aboutCopy: "I’m a third-year Computer Science Engineering student at Kongu Engineering College. My interests move across artificial intelligence, software engineering, cybersecurity, Linux, networking, embedded systems and robotics. I enjoy hands-on experimentation, learning unfamiliar tools, and connecting ideas across disciplines.",
-  contactLine: "Interested in a project, collaboration or an exchange of ideas?"
+  aboutLead: "From sensor data and low-level systems to software people can actually use.",
+  aboutCopy: "I’m a third-year Computer Science Engineering student at Kongu Engineering College. My work spans software engineering, Linux and systems, embedded computing, robotics, AI-assisted document processing and geospatial research. Early hands-on exposure to mechatronics and a robotics-startup internship shaped my interest in building across hardware and software. I value practical testing, clear technical documentation and honest project status — distinguishing working components from ideas still being explored.",
+  contactLine: "Open to thoughtful engineering collaborations, research and open-source work."
 };
